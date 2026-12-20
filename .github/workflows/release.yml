@@ -1,0 +1,127 @@
+name: Windows release
+
+on:
+  push:
+    branches: [main]
+    paths: [Cargo.toml, .github/workflows/release.yml, installer/DrivePlayer.nsi]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: drive-player-windows-release
+  cancel-in-progress: false
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      DRIVE_PLAYER_UPDATE_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate the target release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          $metadata = cargo metadata --locked --no-deps --format-version 1 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read Cargo metadata' }
+          $version = ($metadata.packages | Where-Object name -eq 'drive-player').version
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Only stable versions can be published' }
+          $tag = "v$version"
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            if ($env:GITHUB_REF_NAME -cne $tag) { throw "The tag must match Cargo.toml ($tag)" }
+          } elseif ($env:GITHUB_REF_NAME -cne $env:DEFAULT_BRANCH) {
+            throw 'Run this workflow from the default branch or a version tag'
+          }
+          $commit = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $commit -notmatch '^[0-9a-f]{40}$') { throw 'Could not resolve the release commit' }
+          $api = "https://api.github.com/repos/$env:GITHUB_REPOSITORY"
+          $headers = @{Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json'}
+          $existing = Invoke-WebRequest "$api/releases/tags/$tag" -Headers $headers -SkipHttpErrorCheck
+          if ($existing.StatusCode -eq 200) {
+            $release = $existing.Content | ConvertFrom-Json
+            if ($release.draft -or $release.prerelease -or !($release.assets | Where-Object name -eq 'Drive_Player_Setup_x64.exe')) {
+              throw "Release $tag already exists and needs attention"
+            }
+            Write-Host "Release $tag already exists."
+            exit 0
+          }
+          if ($existing.StatusCode -ne 404) { throw "GitHub release lookup failed with HTTP $($existing.StatusCode)" }
+          $tagCommit = Invoke-WebRequest "$api/commits/$tag" -Headers $headers -SkipHttpErrorCheck
+          if ($tagCommit.StatusCode -eq 200) {
+            if (($tagCommit.Content | ConvertFrom-Json).sha -cne $commit) { throw "Tag $tag points to a different commit" }
+            'RELEASE_TAG_EXISTS=true' >> $env:GITHUB_ENV
+          } elseif ($tagCommit.StatusCode -notin @(404, 422)) {
+            throw "GitHub tag lookup failed with HTTP $($tagCommit.StatusCode)"
+          }
+          "APP_VERSION=$version" >> $env:GITHUB_ENV
+          "RELEASE_TAG=$tag" >> $env:GITHUB_ENV
+          "RELEASE_COMMIT=$commit" >> $env:GITHUB_ENV
+      - name: Set up Rust and NSIS
+        if: env.RELEASE_TAG != ''
+        shell: pwsh
+        run: |
+          rustup toolchain install stable --profile minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustup target add --toolchain stable x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          choco install nsis --no-progress --yes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test and build Drive Player
+        if: env.RELEASE_TAG != ''
+        shell: pwsh
+        run: |
+          cargo +stable test --release --locked --target x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +stable build --release --locked --target x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Create setup and portable packages
+        if: env.RELEASE_TAG != ''
+        shell: pwsh
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe'
+          $player = Join-Path $PWD 'target\x86_64-pc-windows-msvc\release\drive-player.exe'
+          $setup = Join-Path $PWD 'Drive_Player_Setup_x64.exe'
+          $notices = Join-Path $PWD 'installer\THIRD_PARTY_NOTICES.txt'
+          $inputFile = [IO.File]::OpenRead("$notices.gz")
+          $gzip = [IO.Compression.GZipStream]::new($inputFile, [IO.Compression.CompressionMode]::Decompress)
+          $outputFile = [IO.File]::Create($notices)
+          try { $gzip.CopyTo($outputFile) }
+          finally {
+            $outputFile.Dispose()
+            $gzip.Dispose()
+            $inputFile.Dispose()
+          }
+          Push-Location installer
+          try {
+            & $compiler /INPUTCHARSET UTF8 "/DAPP_VERSION=$env:APP_VERSION" "/DAPP_EXE=$player" "/DSETUP_EXE=$setup" DrivePlayer.nsi
+            if ($LASTEXITCODE -ne 0 -or !(Test-Path $setup)) { throw 'Installer build failed' }
+          } finally {
+            Pop-Location
+          }
+          New-Item -ItemType Directory -Path 'portable' | Out-Null
+          Copy-Item $player 'portable\DrivePlayer.exe'
+          Copy-Item LICENSE,KULLANIM.txt,assets\DM_Sans_OFL.txt,$notices -Destination 'portable'
+          Compress-Archive -Path 'portable\*' -DestinationPath 'Drive_Player_Portable_x64.zip' -CompressionLevel Optimal
+          foreach ($file in @('Drive_Player_Setup_x64.exe', 'Drive_Player_Portable_x64.zip', 'install.ps1')) {
+            $digest = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLowerInvariant()
+            "$digest  $file" | Add-Content -Encoding ascii SHA256SUMS.txt
+          }
+      - name: Publish the installer to GitHub Releases
+        if: env.RELEASE_TAG != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $arguments = @('release', 'create', $env:RELEASE_TAG, 'Drive_Player_Setup_x64.exe', 'Drive_Player_Portable_x64.zip', 'install.ps1', 'SHA256SUMS.txt', '--repo', $env:GITHUB_REPOSITORY, '--latest', '--generate-notes', '--title', "Drive Player $env:APP_VERSION")
+          if ($env:RELEASE_TAG_EXISTS -eq 'true') { $arguments += '--verify-tag' }
+          else { $arguments += @('--target', $env:RELEASE_COMMIT) }
+          gh @arguments
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

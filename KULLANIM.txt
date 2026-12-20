@@ -1,0 +1,131 @@
+Drive Player 0.7.0
+Windows 10 / 11, 64 bit
+
+KURULUM
+1. Drive_Player_Setup_x64.exe dosyasını çalıştır ve kurulum sihirbazını izle.
+2. Drive Player’ı Başlat menüsünden aç. Kurulumda masaüstü kısayolu da seçebilirsin.
+3. Kaynaklar → Klasör seç ile bir veya birkaç müzik klasörü ekle. Önceki Mix Arşivi
+   sürümünden kayıtlı klasörler, favoriler, hesap ayarları ve tema aynı Windows
+   kullanıcısıyla açılır.
+
+ARŞİV VE OYNATMA
+Ana menüde klasör kartına tıklayarak aç. Sağdaki eksi simgesi klasörü arşivden çıkarır.
+Parça adına çift tıkla ya da yanındaki oynatma simgesine bir kez bas. Parçanın
+altındaki klasör adına tıklamak, o klasörü uygulamada açar. Alt oynatma çubuğunda
+çalan parçanın adına tıklamak klasördeki parçayı gösterir.
+
+Parçanın yanındaki tutamacı sürükleyerek kitaplıktaki, favorilerdeki veya
+klasördeki sırasını değiştir. Sıra kaydedilir. Alfabetik sırala, özel sırayı
+kaldırır. Alt oynatma çubuğundaki Çalma sırası simgesinden aktif kuyruğu aç.
+Kuyrukta sıradaki parçaları çalan parçayı kesmeden taşıyabilirsin.
+
+Üstteki bağlantı simgesinden Bağlantıdan parça ekle panelini aç. Doğrudan HTTPS
+ses dosyası bağlantısını yapıştır ve hedef olarak bilgisayar veya Drive klasörünü
+seç. İndir ve ekle dosyayı dönüştürmeden, sunulan kalitede kaydeder.
+SoundCloud’da yayıncı indirmeyi açtıysa Kaynağı aç ile orijinal dosyayı indirip
+Dosya seç üzerinden ekle. YouTube ve Spotify paylaşım linkleri kaynak sayfayı açar.
+
+Tekrar simgesine her tıklayışta kapalı, liste tekrarı, parça tekrarı ve tekrar
+kapalı sırasıyla geçiş yapılır. Parça tekrarı açıkken simgede 1 görünür. Fareyi
+bir simgenin üzerinde bekleterek işlevini görebilirsin. Fare oynatma çubuğunun
+üzerindeyken tekerlek ses seviyesini değiştirir.
+
+MP3, M4A, FLAC, WAV, OGG Vorbis ve AAC dosyaları taranır. Alt klasörlerdeki
+parçalar da kitaplığa eklenir. Sonradan eklediğin dosyalar için Yenile simgesini
+kullan. Windows medya tuşları aktif Drive Player oturumunu denetleyebilir.
+
+AYARLAR
+Görünüm bölümünde önizlemeli 10 temadan birini seçebilir veya vurgu, arka plan,
+panel ve yazı renklerini değiştirebilirsin. Tema otomatik kaydedilir.
+Oynatma bölümünden 5 saniyelik şarkı geçişini açıp kapatabilirsin.
+Genel bölümünde uygulama diliyle sistem tepsisi ayarı var. Sistem tepsisi açıksa
+pencereyi kapatınca çalma devam eder. Tepsi simgesinden pencereyi yeniden açabilir,
+sağ tıklayıp Çıkış’ı seçerek uygulamayı kapatabilirsin.
+
+İndirmeler bölümündeki klasör simgesiyle indirme konumunu seç. Parça kalbinin
+solundaki ok bir parçayı, listenin üstündeki ok klasörün içindeki parçaları indirir.
+İndirme bitince parçanın yanındaki ok beyaz görünür.
+
+GOOGLE DRIVE
+Google Drive for Desktop kullanıyorsan Dosya Gezgini’nde görünen müzik klasörünü
+Kaynaklar → Klasör seç ile ekleyebilirsin.
+https://support.google.com/drive/answer/10838124?hl=tr
+
+Yayıncı ayarı bulunan pakette Kaynaklar → Google ile giriş yap düğmesini seç.
+Tarayıcıda hesabına giriş yap ve Drive okuma iznini onayla. Daha sonra Drive klasör
+bağlantısını yapıştırıp yanındaki ekleme simgesine tıkla. Doğrudan Drive’dan eklenen
+bir klasörde üstteki Drive’da aç simgesi klasörü tarayıcıda açar.
+Drive klasörünü açıp Parça yükle simgesinden bir veya birkaç ses dosyası seç.
+İlk yüklemede aynı Google hesabıyla Drive yazma iznini ver. Yüklenen parçalar
+seçili Drive klasörüne eklenir ve uygulamada görünür.
+
+Google Drive API’yi aç ve Google Cloud’da bir Masaüstü OAuth
+istemcisi oluştur. Google Auth Platform’da oynatma için drive.readonly, yükleme
+için drive iznini ekle. Testing
+kullanıyorsan hesapları Test users listesine ekle. Masaüstü istemci JSON dosyasını
+kurulumdan sonra DrivePlayer.exe yanına DrivePlayer.Google.json adıyla koyabilirsin.
+Kişisel ayar için Kaynaklar → Gelişmiş → Kişisel OAuth JSON seç menüsünü
+kullanabilirsin. OAuth JSON dosyanı GitHub’a yükleme.
+https://console.cloud.google.com/apis/library/drive.googleapis.com
+https://console.cloud.google.com/auth/clients
+https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification
+
+GÜNCELLEMELER
+Ayarlar → Güncellemeler bölümünde kurulu sürüm görünür. Resmî paketler
+herkese açık bnt001/DrivePlayer deposunu kullanır. Güncellemeyi denetle’ye bas
+veya otomatik denetlemeyi kullan. Otomatik denetleme açılışta ve seçili aralıkta çalışır.
+Denetleme aralığı bölümünden elle, saatlik, 6 saatte bir, günlük veya haftalık
+denetlemeyi seçebilirsin.
+Yeni bir sürüm varsa İndir ve güncelle düğmesi kurulum dosyasını indirip doğrular.
+Drive Player güncelleme sırasında kapanır ve kurulum tamamlanınca tekrar açılır.
+
+GITHUB’DA SÜRÜM YAYIMLAMA
+.github/workflows/release.yml, main dalında Cargo.toml değiştiğinde Windows x64
+uygulamasını ve kurucusunu üretir. GitHub Releases’a Drive_Player_Setup_x64.exe
+dosyasını yükler. Yeni sürüm için Cargo.toml sürümünü artır ve Cargo.lock’u
+güncelle. İkisini de commit’e ekle. Eşleşen v etiketiyle elle yayımlamak veya
+GitHub Actions’dan akışı başlatmak da mümkün. Drive Player yayımlanan sürümü
+kurulu sürümle karşılaştırır.
+
+YEREL DERLEME
+Windows’ta Rust MSVC araç zinciri ve NSIS ile aşağıdaki komutları kullan.
+
+    cargo build --release --locked --target x86_64-pc-windows-msvc
+    cargo test --locked --target x86_64-pc-windows-msvc
+
+Kurucu için önce installer\THIRD_PARTY_NOTICES.txt.gz dosyasını aynı klasöre aç.
+Sonra installer klasöründen şu komutu çalıştır.
+
+    makensis /DAPP_VERSION=0.7.0 /DAPP_EXE="C:\tam-yol\drive-player.exe" DrivePlayer.nsi
+
+Kurulum varsayılan olarak %LOCALAPPDATA%\Programs\Drive Player dizinindedir.
+Windows’un yüklü uygulamalar ekranından kaldırılabilir. Kullanıcı ayarları
+%LOCALAPPDATA%\MixArsivi dizininde tutulur. Eski sürümden geçerken aynı kayıtlar
+kullanılır. Google hesabının oturumu Windows Kimlik Bilgileri Yöneticisi’ndedir.
+
+ENGLISH QUICK START
+Run Drive_Player_Setup_x64.exe. Open Drive Player from Start, and choose English
+in Ayarlar → Genel → Uygulama dili. Add computer folders in Sources, or sign in
+with Google in a publisher-configured package.
+
+Click a folder card to open it. Double-click a track title to play it, or use
+its play button. Click a track’s folder name to open that folder. Click the
+current title in the player to jump to that track. The repeat button cycles
+through off, repeat all, and repeat one.
+
+Drag a track’s handle to save a custom order. Open Play queue in the player bar
+to view and rearrange upcoming tracks. Open a Google Drive folder and select
+Upload tracks to add audio files to that folder. Google asks for write access
+on the first upload.
+
+Use Add track from link in the library toolbar to import a direct HTTPS audio
+file into a computer or Google Drive folder. The original encoding is kept.
+For SoundCloud tracks with downloads enabled, open the source, download the
+original, and choose it in the dialog. YouTube and Spotify share links open
+the source page.
+
+Settings → Updates checks the public bnt001/DrivePlayer GitHub releases for
+a newer version. The official build includes the repository address.
+Download and install applies the verified update and reopens the player.
+In the same section, choose how often the app checks automatically or use Check
+for updates to run a check on demand.
