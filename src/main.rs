@@ -10,6 +10,8 @@ mod library;
 mod link_import;
 mod player;
 mod settings_ui;
+#[cfg(windows)]
+mod taskbar;
 mod theme;
 #[cfg(windows)]
 mod tray;
@@ -217,6 +219,10 @@ struct MixApp {
     #[cfg(windows)]
     main_window: Option<usize>,
     #[cfg(windows)]
+    taskbar: Option<taskbar::Preview>,
+    #[cfg(windows)]
+    window_title: String,
+    #[cfg(windows)]
     tray: Option<tray::Tray>,
 }
 
@@ -300,6 +306,10 @@ impl MixApp {
             "Ses işlemleri başlatılamadı.",
             "The audio worker could not be started.",
         ))?;
+        #[cfg(windows)]
+        let taskbar = window.and_then(|window| {
+            taskbar::Preview::attach(window, context.clone(), player.command_handler()).ok()
+        });
         let download_sender = sender.clone();
         let download_context = context.clone();
         let download_queue = download::start(&runtime, move |event| {
@@ -352,6 +362,10 @@ impl MixApp {
             seek_value: None,
             #[cfg(windows)]
             main_window: window,
+            #[cfg(windows)]
+            taskbar,
+            #[cfg(windows)]
+            window_title: APP_NAME.into(),
             #[cfg(windows)]
             tray: None,
         };
@@ -1347,6 +1361,28 @@ impl MixApp {
     }
 
     #[cfg(windows)]
+    fn update_taskbar(&mut self, context: &egui::Context, snapshot: &Snapshot) {
+        let title = if snapshot.has_audio || snapshot.loading {
+            snapshot
+                .track()
+                .map(|track| track.title())
+                .filter(|title| !title.trim().is_empty())
+                .unwrap_or(APP_NAME)
+        } else {
+            APP_NAME
+        };
+        if self.window_title != title {
+            self.window_title.clear();
+            self.window_title.push_str(title);
+            context.send_viewport_cmd(egui::ViewportCommand::Title(self.window_title.clone()));
+        }
+        let lang = self.lang();
+        if let Some(taskbar) = &mut self.taskbar {
+            taskbar.sync(snapshot, lang);
+        }
+    }
+
+    #[cfg(windows)]
     fn hide_on_close(&mut self, context: &egui::Context) -> bool {
         if matches!(self.update_status, update::Status::Installing) {
             return false;
@@ -1445,14 +1481,16 @@ impl eframe::App for MixApp {
                 context.request_repaint_after(deadline.saturating_duration_since(Instant::now()));
             }
         }
-        #[cfg(windows)]
-        if self.hide_on_close(context) {
-            return;
-        }
-
         let snapshot = self.player.snapshot();
         if let Some(error) = &snapshot.error {
             self.error(error.clone());
+        }
+        #[cfg(windows)]
+        {
+            self.update_taskbar(context, &snapshot);
+            if self.hide_on_close(context) {
+                return;
+            }
         }
         self.transport(context, &snapshot);
         self.sidebar(context);

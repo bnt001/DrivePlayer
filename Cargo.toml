@@ -1,6 +1,6 @@
 [package]
 name = "drive-player"
-version = "0.7.0"
+version = "0.7.1"
 edition = "2024"
 publish = false
 license = "MIT"
@@ -28,7 +28,7 @@ walkdir = "2"
 [target.'cfg(windows)'.dependencies]
 keyring = { version = "3", default-features = false, features = ["windows-native"] }
 raw-window-handle = "0.6"
-windows = { version = "0.54", features = ["Foundation", "Media", "Win32_Foundation", "Win32_System_WinRT"] }
+windows = { version = "0.54", features = ["Foundation", "Media", "Win32_Foundation", "Win32_System_Com", "Win32_System_LibraryLoader", "Win32_System_WinRT", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_System_Com", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
 [build-dependencies]

@@ -3,7 +3,7 @@ name: Windows release
 on:
   push:
     branches: [main]
-    paths: [Cargo.toml, .github/workflows/release.yml, installer/DrivePlayer.nsi]
+    paths: [Cargo.toml, .github/workflows/release.yml, installer/DrivePlayer.nsi, 'release-notes/**']
     tags: ['v*']
   workflow_dispatch:
 
@@ -54,6 +54,10 @@ jobs:
             exit 0
           }
           if ($existing.StatusCode -ne 404) { throw "GitHub release lookup failed with HTTP $($existing.StatusCode)" }
+          $notes = "release-notes/$tag.md"
+          if (!(Test-Path -LiteralPath $notes -PathType Leaf) -or [string]::IsNullOrWhiteSpace((Get-Content -LiteralPath $notes -Raw))) {
+            throw "Write user-facing release notes in $notes before publishing."
+          }
           $tagCommit = Invoke-WebRequest "$api/commits/$tag" -Headers $headers -SkipHttpErrorCheck
           if ($tagCommit.StatusCode -eq 200) {
             if (($tagCommit.Content | ConvertFrom-Json).sha -cne $commit) { throw "Tag $tag points to a different commit" }
@@ -64,6 +68,7 @@ jobs:
           "APP_VERSION=$version" >> $env:GITHUB_ENV
           "RELEASE_TAG=$tag" >> $env:GITHUB_ENV
           "RELEASE_COMMIT=$commit" >> $env:GITHUB_ENV
+          "RELEASE_NOTES=$notes" >> $env:GITHUB_ENV
       - name: Set up Rust and NSIS
         if: env.RELEASE_TAG != ''
         shell: pwsh
@@ -120,7 +125,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $arguments = @('release', 'create', $env:RELEASE_TAG, 'Drive_Player_Setup_x64.exe', 'Drive_Player_Portable_x64.zip', 'install.ps1', 'SHA256SUMS.txt', '--repo', $env:GITHUB_REPOSITORY, '--latest', '--generate-notes', '--title', "Drive Player $env:APP_VERSION")
+          $arguments = @('release', 'create', $env:RELEASE_TAG, 'Drive_Player_Setup_x64.exe', 'Drive_Player_Portable_x64.zip', 'install.ps1', 'SHA256SUMS.txt', '--repo', $env:GITHUB_REPOSITORY, '--latest', '--notes-file', $env:RELEASE_NOTES, '--title', "Drive Player $env:APP_VERSION")
           if ($env:RELEASE_TAG_EXISTS -eq 'true') { $arguments += '--verify-tag' }
           else { $arguments += @('--target', $env:RELEASE_COMMIT) }
           gh @arguments

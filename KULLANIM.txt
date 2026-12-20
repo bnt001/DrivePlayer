@@ -1,4 +1,4 @@
-Drive Player 0.7.0
+Drive Player 0.7.1
 Windows 10 / 11, 64 bit
 
 KURULUM
@@ -33,6 +33,8 @@ bir simgenin üzerinde bekleterek işlevini görebilirsin. Fare oynatma çubuğu
 MP3, M4A, FLAC, WAV, OGG Vorbis ve AAC dosyaları taranır. Alt klasörlerdeki
 parçalar da kitaplığa eklenir. Sonradan eklediğin dosyalar için Yenile simgesini
 kullan. Windows medya tuşları aktif Drive Player oturumunu denetleyebilir.
+Görev çubuğunda uygulama simgesinin üzerine geldiğinde önizlemede çalan
+parçanın adı ve önceki, oynat/duraklat, sonraki düğmeleri görünür.
 
 AYARLAR
 Görünüm bölümünde önizlemeli 10 temadan birini seçebilir veya vurgu, arka plan,
@@ -83,7 +85,8 @@ GITHUB’DA SÜRÜM YAYIMLAMA
 .github/workflows/release.yml, main dalında Cargo.toml değiştiğinde Windows x64
 uygulamasını ve kurucusunu üretir. GitHub Releases’a Drive_Player_Setup_x64.exe
 dosyasını yükler. Yeni sürüm için Cargo.toml sürümünü artır ve Cargo.lock’u
-güncelle. İkisini de commit’e ekle. Eşleşen v etiketiyle elle yayımlamak veya
+güncelle. release-notes/vSÜRÜM.md dosyasına değişiklikleri kullanıcıların
+anlayacağı dille yaz ve bu üç dosyayı commit’e ekle. Eşleşen v etiketiyle elle yayımlamak veya
 GitHub Actions’dan akışı başlatmak da mümkün. Drive Player yayımlanan sürümü
 kurulu sürümle karşılaştırır.
 
@@ -96,7 +99,7 @@ Windows’ta Rust MSVC araç zinciri ve NSIS ile aşağıdaki komutları kullan.
 Kurucu için önce installer\THIRD_PARTY_NOTICES.txt.gz dosyasını aynı klasöre aç.
 Sonra installer klasöründen şu komutu çalıştır.
 
-    makensis /DAPP_VERSION=0.7.0 /DAPP_EXE="C:\tam-yol\drive-player.exe" DrivePlayer.nsi
+    makensis /DAPP_VERSION=0.7.1 /DAPP_EXE="C:\tam-yol\drive-player.exe" DrivePlayer.nsi
 
 Kurulum varsayılan olarak %LOCALAPPDATA%\Programs\Drive Player dizinindedir.
 Windows’un yüklü uygulamalar ekranından kaldırılabilir. Kullanıcı ayarları

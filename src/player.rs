@@ -128,6 +128,8 @@ pub struct Snapshot {
     pub duration: Option<Duration>,
     pub loading: bool,
     pub playing: bool,
+    #[cfg(windows)]
+    pub has_audio: bool,
     pub seeking: bool,
     pub fading: bool,
     pub can_next: bool,
@@ -216,6 +218,14 @@ impl Player {
 
     pub fn send(&self, command: Command) {
         let _ = self.sender.send(Message::Command(command));
+    }
+
+    #[cfg(windows)]
+    pub fn command_handler(&self) -> impl Fn(Command) + use<> {
+        let sender = self.sender.clone();
+        move |command| {
+            let _ = sender.send(Message::Command(command));
+        }
     }
 
     pub fn snapshot(&self) -> Snapshot {
@@ -663,6 +673,10 @@ impl Worker {
             .map_or(Duration::ZERO, |playing| playing.sink.get_pos());
         shared.duration = self.current.as_ref().and_then(|playing| playing.duration);
         shared.loading = self.loading.is_some();
+        #[cfg(windows)]
+        {
+            shared.has_audio = self.current.is_some();
+        }
         shared.playing = self
             .current
             .as_ref()

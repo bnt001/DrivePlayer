@@ -23,7 +23,7 @@ Eski özel depodan kurulan sürümden geçerken açık sürümün EXE kurucusunu
 
 - **Kitaplık** · Bilgisayar ve Drive klasörleri, arama, favoriler ve kaydedilen parça sırası
 - **Çalma sırası** · Sıradakileri sürükleyerek değiştir, karıştırmayı ve tekrar modunu seç
-- **Oynatma** · Windows medya tuşları, isteğe bağlı 5 saniyelik geçiş, sistem tepsisi
+- **Oynatma** · Windows görev çubuğu önizlemesinden kontrol, medya tuşları, isteğe bağlı 5 saniyelik geçiş, sistem tepsisi
 - **Dosya işlemleri** · Drive’a parça yükle, parça veya klasör indir, doğrudan ses dosyası bağlantısından ekle
 - **Görünüm** · Türkçe ve İngilizce arayüz, 10 hazır tema ve özel renkler
 
@@ -59,6 +59,8 @@ cargo build --release --locked --target x86_64-pc-windows-msvc
 ```
 
 GitHub Actions, Windows kurucusunu ve taşınabilir paketi üretir. Yerel NSIS kurulumu ve Drive yapılandırması [kullanım kılavuzunda](KULLANIM.txt) açıklanır.
+
+Her sürüm için kullanıcıların göreceği yenilikleri `release-notes/vSÜRÜM.md` dosyasına sade dille yaz. GitHub Actions bu metni [GitHub Releases](https://github.com/bnt001/DrivePlayer/releases) sayfasına ekler.
 
 **Lisans** · [MIT](LICENSE). DM Sans kendi [SIL Open Font License](assets/DM_Sans_OFL.txt) koşullarıyla dağıtılır. [Üçüncü taraf bildirimleri](installer/THIRD_PARTY_NOTICES.txt.gz) Windows paketlerine de eklenir.
 
