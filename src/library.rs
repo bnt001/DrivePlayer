@@ -475,11 +475,15 @@ mod migration_tests {
         assert_eq!(settings.volume, 0.4);
         settings.folders.push(Folder::Local("Diger".into()));
         settings.close_to_tray = true;
+        settings.appearance.choice = crate::theme::Choice::Oled;
+        settings.playback.shuffle = true;
         settings.playback.repeat = Repeat::All;
         save_json(&path, &settings).unwrap();
         let reopened = Settings::load(&path).unwrap();
         assert_eq!(reopened.folders, settings.folders);
         assert_eq!(reopened.playback.repeat, Repeat::All);
+        assert!(reopened.playback.shuffle);
+        assert_eq!(reopened.appearance.choice, crate::theme::Choice::Oled);
         assert!(reopened.close_to_tray);
         assert!(!fs::read_to_string(path).unwrap().contains("local_root"));
     }

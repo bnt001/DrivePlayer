@@ -4,7 +4,11 @@
 
 <p align="center">Google Drive ve bilgisayar klasörlerindeki müzikler için Rust ile yazılmış hafif bir Windows oynatıcı.</p>
 
-<p align="center"><a href="https://github.com/bnt001/DrivePlayer/releases/latest">Son sürüm</a> · <a href="KULLANIM.txt">Kullanım kılavuzu</a> · <a href="LICENSE">MIT lisansı</a></p>
+<p align="center">A lightweight Windows music player for local folders and Google Drive, built with Rust.</p>
+
+<p align="center"><a href="#indir">Türkçe</a> · <a href="#english">English</a> · <a href="https://github.com/bnt001/DrivePlayer/releases/latest">Windows x64</a> · <a href="https://github.com/bnt001/DrivePlayerMobile">Android</a> · <a href="KULLANIM.txt">Kılavuz / Guide</a></p>
+
+![Drive Player’da örnek müzik kitaplığı / Sample library](docs/library.png)
 
 ## İndir
 
@@ -17,7 +21,7 @@ Windows 10 ve 11, x64.
 | [PowerShell kurucusu](https://github.com/bnt001/DrivePlayer/releases/latest/download/install.ps1) | Betiği indir ve içeriğini incele. PowerShell’de `./install.ps1` ile son kurucuyu indirir, SHA-256 özetini doğrular ve sihirbazı açar. |
 | [SHA-256 özetleri](https://github.com/bnt001/DrivePlayer/releases/latest/download/SHA256SUMS.txt) | İndirdiğin dosyayı sürümle karşılaştır. |
 
-Eski özel depodan kurulan sürümden geçerken açık sürümün EXE kurucusunu bir kez çalıştır. Aynı Windows kullanıcısında kitaplık ve ayarlar korunur. Sonraki sürümlere **Ayarlar → Güncellemeler** üzerinden geçebilirsin.
+**Güncelleme** · Ayarlar → Güncellemeler → Güncellemeyi denetle. Yeni sürüm varsa notları oku ve **İndir ve güncelle** ile onayla. Oynatıcı kurucunun boyutunu ve SHA-256 özetini denetler. Windows paketleri imzasızdır.
 
 ## Oynatıcı
 
@@ -25,11 +29,16 @@ Eski özel depodan kurulan sürümden geçerken açık sürümün EXE kurucusunu
 - **Çalma sırası** · Sıradakileri sürükleyerek değiştir, karıştırmayı ve tekrar modunu seç
 - **Oynatma** · Windows görev çubuğu önizlemesinden kontrol, medya tuşları, isteğe bağlı 5 saniyelik geçiş, sistem tepsisi
 - **Dosya işlemleri** · Drive’a parça yükle, parça veya klasör indir, doğrudan ses dosyası bağlantısından ekle
-- **Görünüm** · Türkçe ve İngilizce arayüz, 10 hazır tema ve özel renkler
+- **Görünüm** · Türkçe ve İngilizce arayüz, 11 hazır tema ve özel renkler
 
-![Drive Player’da örnek müzik kitaplığı](docs/library.png)
+**OLED Siyah** için Ayarlar → Görünüm’ü aç. Arka plan ve paneller tam siyahtır (`#000000`). Karıştırma ve tekrar etkinleşince düğmeler renklenir. Tekrar düğmesi kapalı → tüm liste → tek parça (**1**) sırasıyla geçiş yapar.
 
-![Drive Player’ın tema ayarları](docs/themes.png)
+<details>
+<summary>Tema ayarları / Theme settings (OLED öncesi / before OLED)</summary>
+
+![Görünüm / Appearance](docs/themes.png)
+
+</details>
 
 ## Performans
 
@@ -66,4 +75,22 @@ Her sürüm için kullanıcıların göreceği yenilikleri `release-notes/vSÜR�
 
 ## English
 
-Drive Player is a lightweight Rust music player for local and Google Drive folders. It supports favorites, editable queues, Windows media keys, crossfade, custom themes, direct audio links and in-app updates. Use the **EXE**, **portable ZIP** or **PowerShell** option above. The [user guide](KULLANIM.txt) includes English setup instructions.
+### Install on Windows 10 or 11 (x64)
+
+[Download the installer](https://github.com/bnt001/DrivePlayer/releases/latest/download/Drive_Player_Setup_x64.exe) and launch Drive Player from Start. For a portable copy, [extract the ZIP](https://github.com/bnt001/DrivePlayer/releases/latest/download/Drive_Player_Portable_x64.zip) and open `DrivePlayer.exe`. Switch to English under **Ayarlar → Genel → Uygulama dili**.
+
+The packages are unsigned. Compare your download with the [SHA-256 checksums](https://github.com/bnt001/DrivePlayer/releases/latest/download/SHA256SUMS.txt). You can also review and run the [PowerShell installer](https://github.com/bnt001/DrivePlayer/releases/latest/download/install.ps1) to verify the setup file automatically.
+
+### Play your music
+
+1. Open **Sources** and choose a local folder. Google Drive for Desktop folders work the same way. For direct Drive access, enable the Drive API in Google Cloud and select your desktop OAuth client JSON under **Sources → Advanced**. Keep this file private. Uploads require separate write permission.
+2. Double-click a track, search your library, mark favorites or drag tracks in the play queue. Use media keys, taskbar controls or the optional five-second crossfade. Direct HTTPS audio links retain the original encoding.
+3. Shuffle and repeat light up when active. Click repeat to cycle through off, all and one (**1**). Under **Settings → Appearance**, pick one of 11 presets including **OLED Black** (`#000000`), or customize your colors.
+
+### Update and build
+
+Open **Settings → Updates → Check for updates**. Review the release notes and choose **Download and install**. The official build checks stable GitHub releases and verifies the installer size and SHA-256 before launching it.
+
+To build from source, use stable Rust and the Windows MSVC commands [above](#kaynaktan-derle). The release workflow runs tests and packages the installer and ZIP. Include plain-language Turkish and English notes in `release-notes/vVERSION.md` with each release.
+
+[Android project](https://github.com/bnt001/DrivePlayerMobile) · [MIT license](LICENSE) · [DM Sans license](assets/DM_Sans_OFL.txt) · [Third-party notices](installer/THIRD_PARTY_NOTICES.txt.gz)

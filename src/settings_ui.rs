@@ -370,6 +370,12 @@ impl MixApp {
                     }
                     update::Status::Available(release) => {
                         ui.label(RichText::new(format!("{} {} · {:.1} MB", lang.text("Yeni sürüm", "New version"), release.version, release.size as f64 / 1_000_000.0)).strong());
+                        if let Some(repo) = update::Repository::parse(&self.update_repository) {
+                            ui.hyperlink_to(
+                                lang.text("Sürüm notlarını oku", "Read release notes"),
+                                format!("https://github.com/{}/releases/latest", repo.name()),
+                            );
+                        }
                         #[cfg(windows)]
                         if ui.button(lang.text("İndir ve güncelle", "Download and install")).clicked() {
                             self.install_update(release.clone());

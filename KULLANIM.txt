@@ -1,4 +1,4 @@
-Drive Player 0.7.1
+Drive Player 0.8.0
 Windows 10 / 11, 64 bit
 
 KURULUM
@@ -37,7 +37,7 @@ Görev çubuğunda uygulama simgesinin üzerine geldiğinde önizlemede çalan
 parçanın adı ve önceki, oynat/duraklat, sonraki düğmeleri görünür.
 
 AYARLAR
-Görünüm bölümünde önizlemeli 10 temadan birini seçebilir veya vurgu, arka plan,
+Görünüm bölümünde önizlemeli 11 temadan birini seçebilir veya vurgu, arka plan,
 panel ve yazı renklerini değiştirebilirsin. Tema otomatik kaydedilir.
 Oynatma bölümünden 5 saniyelik şarkı geçişini açıp kapatabilirsin.
 Genel bölümünde uygulama diliyle sistem tepsisi ayarı var. Sistem tepsisi açıksa
@@ -99,7 +99,7 @@ Windows’ta Rust MSVC araç zinciri ve NSIS ile aşağıdaki komutları kullan.
 Kurucu için önce installer\THIRD_PARTY_NOTICES.txt.gz dosyasını aynı klasöre aç.
 Sonra installer klasöründen şu komutu çalıştır.
 
-    makensis /DAPP_VERSION=0.7.1 /DAPP_EXE="C:\tam-yol\drive-player.exe" DrivePlayer.nsi
+    makensis /DAPP_VERSION=0.8.0 /DAPP_EXE="C:\tam-yol\drive-player.exe" DrivePlayer.nsi
 
 Kurulum varsayılan olarak %LOCALAPPDATA%\Programs\Drive Player dizinindedir.
 Windows’un yüklü uygulamalar ekranından kaldırılabilir. Kullanıcı ayarları
@@ -114,7 +114,8 @@ with Google in a publisher-configured package.
 Click a folder card to open it. Double-click a track title to play it, or use
 its play button. Click a track’s folder name to open that folder. Click the
 current title in the player to jump to that track. The repeat button cycles
-through off, repeat all, and repeat one.
+through off, repeat all, and repeat one. Active controls are highlighted.
+For pure black panels, choose Settings → Appearance → OLED Black.
 
 Drag a track’s handle to save a custom order. Open Play queue in the player bar
 to view and rearrange upcoming tracks. Open a Google Drive folder and select

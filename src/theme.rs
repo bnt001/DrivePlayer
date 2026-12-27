@@ -10,6 +10,7 @@ use std::sync::Arc;
 pub enum Choice {
     #[default]
     Violet,
+    Oled,
     Graphite,
     Ocean,
     Forest,
@@ -95,7 +96,7 @@ const fn preset(
     }
 }
 
-pub const PRESETS: [Preset; 10] = [
+pub const PRESETS: [Preset; 11] = [
     preset(
         Choice::Violet,
         "Mor Gece",
@@ -122,6 +123,15 @@ pub const PRESETS: [Preset; 10] = [
         0x19283d,
         0x81b8ff,
         0xebf4ff,
+    ),
+    preset(
+        Choice::Oled,
+        "OLED Siyah",
+        "OLED Black",
+        0x000000,
+        0x000000,
+        0x63f5cb,
+        0xf5f8fa,
     ),
     preset(
         Choice::Forest,
@@ -380,8 +390,17 @@ mod tests {
     use super::*;
 
     #[test]
+    fn oled_preserves_black_and_readable_controls() {
+        let theme = Theme::from(Appearance { choice: Choice::Oled, custom: None }.colors());
+        assert_eq!(theme.canvas, Color32::BLACK);
+        assert_eq!(theme.surface, Color32::BLACK);
+        assert!(contrast(theme.panel_muted, theme.surface) >= 4.5);
+        assert!(contrast(theme.panel_accent, theme.surface) >= 4.5);
+    }
+
+    #[test]
     fn presets_are_distinct_and_custom_colors_survive_switching() {
-        assert_eq!(PRESETS.len(), 10);
+        assert_eq!(PRESETS.len(), 11);
         for (index, preset) in PRESETS.iter().enumerate() {
             assert!(
                 !PRESETS[..index]

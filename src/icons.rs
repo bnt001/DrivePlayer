@@ -36,6 +36,7 @@ pub enum Icon {
     Next,
     Shuffle,
     Repeat,
+    RepeatOff,
     RepeatOne,
     Volume,
     Muted,
@@ -108,6 +109,15 @@ pub fn button(
             painter.rect_filled(response.rect.shrink(1.0), 8, fill);
             Color32::WHITE
         }
+        ButtonStyle::Toggle(true) if matches!(icon, Icon::Shuffle | Icon::Repeat | Icon::RepeatOne) => {
+            let fill = if pressed {
+                mix(theme.panel_accent, theme.surface, 0.25)
+            } else {
+                theme.panel_accent
+            };
+            painter.rect_filled(response.rect.shrink(1.0), 8, fill);
+            contrast_color(fill)
+        }
         ButtonStyle::Toggle(active) => {
             if active || hovered {
                 painter.rect_filled(
@@ -143,6 +153,8 @@ pub fn button(
     };
     let scale = if style == ButtonStyle::Primary {
         size * 0.46
+    } else if matches!(icon, Icon::Shuffle | Icon::RepeatOff | Icon::Repeat | Icon::RepeatOne) {
+        size.min(38.0) * 0.70
     } else {
         size.min(38.0) * 0.54
     };
@@ -427,13 +439,16 @@ pub fn paint(painter: &egui::Painter, icon: Icon, center: Pos2, size: f32, color
             path(&[(14.0, 14.9), (16.9, 18.0), (21.0, 18.0)]);
             path(&[(17.8, 14.9), (21.0, 18.0), (17.8, 21.1)]);
         }
-        Icon::Repeat | Icon::RepeatOne => {
+        Icon::RepeatOff | Icon::Repeat | Icon::RepeatOne => {
             path(&[(4.0, 10.0), (4.0, 8.0), (6.0, 6.0), (20.1, 6.0)]);
             path(&[(17.2, 3.0), (20.3, 6.0), (17.2, 9.0)]);
             path(&[(20.0, 14.0), (20.0, 16.0), (18.0, 18.0), (3.9, 18.0)]);
             path(&[(6.8, 15.0), (3.7, 18.0), (6.8, 21.0)]);
             if icon == Icon::RepeatOne {
-                path(&[(10.5, 10.7), (12.0, 9.8), (12.0, 15.1)]);
+                path(&[(9.8, 10.7), (12.3, 9.0), (12.3, 15.0)]);
+                path(&[(10.3, 15.0), (14.3, 15.0)]);
+            } else if icon == Icon::RepeatOff {
+                path(&[(3.0, 2.5), (21.0, 21.5)]);
             }
         }
         Icon::Volume | Icon::Muted => {

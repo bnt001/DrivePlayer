@@ -1063,7 +1063,11 @@ impl MixApp {
             ui,
             theme,
             Icon::Shuffle,
-            lang.text("Karıştır", "Shuffle"),
+            if options.shuffle {
+                lang.text("Karıştırma açık · Kapat", "Shuffle on · Turn off")
+            } else {
+                lang.text("Karıştırma kapalı · Aç", "Shuffle off · Turn on")
+            },
             ButtonStyle::Toggle(options.shuffle),
             true,
             32.0,
@@ -1110,7 +1114,7 @@ impl MixApp {
         }
         let (repeat_icon, label) = match options.repeat {
             Repeat::Off => (
-                Icon::Repeat,
+                Icon::RepeatOff,
                 lang.text(
                     "Tekrar kapalı · Listeyi tekrarla",
                     "Repeat off · Repeat all",
