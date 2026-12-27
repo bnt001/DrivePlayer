@@ -33,6 +33,10 @@ Windows 10 ve 11, x64.
 
 **OLED Siyah** için Ayarlar → Görünüm’ü aç. Arka plan ve paneller tam siyahtır (`#000000`). Karıştırma ve tekrar etkinleşince düğmeler renklenir. Tekrar düğmesi kapalı → tüm liste → tek parça (**1**) sırasıyla geçiş yapar.
 
+![OLED Siyah ve etkin oynatma düğmeleri / OLED Black and active playback controls](docs/oled.png)
+
+*Drive Player 0.8.0 · Linux test ortamı / Linux test build*
+
 <details>
 <summary>Tema ayarları / Theme settings (OLED öncesi / before OLED)</summary>
 
